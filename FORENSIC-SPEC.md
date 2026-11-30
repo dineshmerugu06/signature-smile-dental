@@ -1,0 +1,149 @@
+# FORENSIC SPEC — Epione: The Signature Series → Signature Smile Dental
+
+Reference: Epione — The Signature Series (doctor-led cosmetic dermatology, Dr. Simon Ourian, Epione Beverly Hills)
+Imaginary rebuild: **Signature Smile Dental, Hyderabad, India** (doctor-led dental clinic, 8-step smile-care routine, consultation booking)
+Spec written: 2026-11-30. All brand facts for Signature Smile are invented and flagged as such; no real prices, addresses, phone numbers, or real doctor/staff names are used anywhere.
+
+## 1. Reference identification
+
+- Awwwards nominee page: **NOT FOUND.** Searched `Epione Signature Series Awwwards`, `site:awwwards.com Epione`,
+  `"epioneskincare.com" Awwwards nominee` — no Awwwards result indexed. `https://www.awwwards.com/sites/epione`
+  returns 404. The Awwwards directory search `https://www.awwwards.com/websites/?search=epione` (curl, 200)
+  returned a generic directory page with no Epione entry on page 1. **The nominee-page URL is unverified.**
+- Live site URL: **VERIFIED — https://epioneskincare.com**
+  - Confirmed by fresh text crawl 2026-11-30 13:41 UTC (browser.open): title
+    "Epione Skin Care | Clinical Skincare by Dr. Simon Ourian", hero "Clinical *skincare* by Dr. Simon Ourian",
+    "The Signature Series · Beverly Hills".
+  - Direct curl GET returns **HTTP 403 Cloudflare managed challenge** ("Verifying your connection…",
+    `Cf-Mitigated: challenge`, 2026-11-30). Raw HTML/CSS/JS could NOT be fetched by curl.
+  - Headless Chromium (Playwright, Chromium 131) in this VM cannot egress at all:
+    `ERR_TUNNEL_CONNECTION_FAILED` even for example.com, with or without the VM egress proxy
+    (`ERR_NO_SUPPORTED_PROXIES` with `--proxy-server`). So no rendered-DOM forensics were possible.
+- Wayback snapshot (closest, 2026-08-07, `web.archive.org/web/20260807221204/https://epioneskincare.com/`)
+  is the **OLD site** (pre-redesign): Shopify Dawn theme, plain e-commerce homepage. It does NOT match the
+  current redesigned homepage seen in the 2026-11-30 crawl. Old-site facts are recorded separately below
+  and were NOT used as the rebuild's visual basis.
+
+## 2. Current live site — verified structure & copy (from the 2026-11-30 fresh crawl)
+
+Sections in order, with the copy as crawled (paraphrased only where noted):
+
+1. **Announcement bar** — "Vegan, cruelty-free and fragrance-free. Free US shipping over $50."
+2. **Header / nav** — Home, Shop (Serums / Tools and Devices / Home and Apparel), Our Story, About Dr. Simon Ourian M.D., Search, Log in, Cart.
+3. **Hero** — Eyebrow: "Clinical *skincare*" / "by Dr. Simon Ourian". Kicker: "The Signature Series · Beverly Hills".
+   Sub: vegan / cruelty-free / fragrance-free, free US shipping over $50.
+4. **"What's inside *comes first*"** — three ingredient pillars:
+   Brightening — "Tranexamic and kojic acid"; Firming — "Peptides, retinoid ester";
+   Hydration — "Hyaluronic acid, vitamin C". Lead: "Tranexamic acid, peptides, vitamin C".
+5. **"Vegan. *Cruelty-free.* — All eight formulas"** — "No animal-derived ingredients and no animal
+   testing, in any of the eight formulas. Each one is formulated by Dr. Simon Ourian at Epione Beverly Hills."
+6. **Quote** — "It really turned my *skin around.*" — Lisa Vanderpump, on Restoration Serum.
+   "Lisa Vanderpump partnered with Dr. Ourian on the Signature Series. Restoration is the serum she calls
+   a favorite, used with Hydration and Flawless."
+7. **Numbered-step intro** — "1 / Cleanser / Step 1 · Morning and evening".
+8. **"Eight *formulas* — The series"** — "Seven serums and a tinted SPF. Vegan, cruelty-free and
+   fragrance-free, numbered so you never have to guess the order."
+9. **Routine split** — "Morning: 6 steps, cleanser to SPF" / "Evening: 5 steps, cleanser to Flawless".
+10. **"All eight. *One gift box.* — The Signature Series Set"**.
+11. **"Shop the Signature Series"** — "Each formula has one job and one place in the order. Start with the
+    step your skin needs most, or take both routines home."
+12. **"Every ingredient, in the order on the bottle"** — "Each formula is listed the way its label prints
+    it, first to last. Tap any ingredient to see what it is and why it is there." / "Bars show label order,
+    not amounts." / "Full ingredient list".
+13. **"One pump, twice a day."** — "From the Epione photo shoot: the same bottles, on real skin."
+14. **"The textures"** — "A silky emulsion, a bright serum, a sheer tint and an overnight cream, each made
+    to layer cleanly under the next."
+15. **Doctor** — "Formulated by the doctor behind Epione Beverly Hills." / "The doctor" /
+    "Dr. Simon Ourian is the cosmetic dermatology doctor behind Epione Beverly Hills and the innovator of
+    Coolaser and Neustem technologies. The Signature Series puts his approach to skin into a routine you
+    can follow at home." Image: Dr. Simon Ourian at Epione Beverly Hills.
+16. **FAQ — "Before you order"** (4 Q&As):
+    - Who developed Epione Skin Care? → Dr. Simon Ourian, Epione Beverly Hills.
+    - In what order do I apply the serums? → Morning: Cleanser, Pore Minimizing, Correction, Hydration,
+      Eye Rejuvenation, then Skin Tint Moisturizer SPF 30+. Evening: Cleanser, Pore Minimizing, Restoration,
+      Eye Rejuvenation, then Flawless.
+    - What are the formulas free of? → vegan, cruelty-free, fragrance-free, GMO-free, sulfate-free.
+    - Shipping → free US over $50, $4.99 below. Advice → "book a consultation with Epione Beverly Hills"
+      (links to epionebh.com).
+17. **Final CTA** — "The whole routine, in one gift box." / "All eight formulas, numbered for morning and
+    evening. $789.95, which is $230.05 less than buying them one by one."
+18. **Footer** — Shop / Our Story / About Dr. Ourian / Contact Us / Right of Withdrawal / newsletter
+    "SIGN UP FOR EXCLUSIVE OFFERS!" / payment methods / "© 2026, Epione Skincare / Powered by Shopify".
+
+The eight formulas (verified names, in routine order): 1 Cleanser Serum, 2 Pore Minimizing Serum,
+3 Correction Serum, 4 Hydration Serum, 5 Eye Rejuvenation Serum, 6 Restoration Serum, 7 Flawless Serum,
+8 Skin Tint Moisturizer / SPF 30+ Broad Spectrum Sunscreen.
+Morning routine (6): Cleanser → Pore Minimizing → Correction → Hydration → Eye Rejuvenation → SPF Tint.
+Evening routine (5): Cleanser → Pore Minimizing → Restoration → Eye Rejuvenation → Flawless.
+Images seen on the live page: product bottle shot
+(`epioneskincare.com/cdn/shop/products/Epione11.jpg`) and a photo of Dr. Simon Ourian
+(`cdn/shop/files/IMG_3747_RET.jpg`). **Neither is used in the rebuild.**
+
+## 3. Old site (Wayback, Aug 2026) — recorded, not the redesign
+
+- Platform: Shopify, theme **Dawn 6.0.2** (theme id 130609021115), `base.css` + Dawn component CSS.
+- Font: **Cabin** (400/700, normal + italic), served from `fonts.shopifycdn.com`.
+- Meta description: "Do you want better, younger looking skin? Epione Skin Care products can help you
+  achieve it. You will see amazing results in just a few weeks."
+- Homepage then: hero "EPIONE Skin Care — Your journey to luminously flawless skin." + "ORDER THE COLLECTION",
+  product grids (bundles, serums, VIBRÄTA device, home/apparel), all products shown "Sold out".
+  Prices then (reference only, NOT reused): bundles $189.99 / $334.00, serums $40–$195, VIBRÄTA $89.99.
+- Scripts: Shopify Dawn `global.js`, `product-form.js`, `quick-add.js`, `cart-notification.js`, Userway widget.
+  No Lenis, no GSAP, no custom canvas in the old build.
+
+## 4. UNVERIFIED — could not be extracted (recorded honestly)
+
+- **Awwwards nominee page URL** (see §1). The nomination itself is taken from the task brief, not verified.
+- **Current redesign's exact fonts, colour hex values, type scale, spacing tokens, CSS, JS bundle,
+  scroll engine (Lenis / GSAP / custom canvas), pin/runway/hold behaviour, and routes.** All blocked by
+  the Cloudflare challenge (curl 403) + no egressing headless browser in this VM.
+- Therefore the rebuild keeps the **verified structure, copy-shape, and numbered-8 logic exactly**, and
+  uses a faithful editorial interpretation for tokens: warm ivory ground, near-black ink, one deep
+  clinical accent, large serif display with italic accent words, small-caps eyebrows, generous whitespace,
+  numbered editorial lists. Tokens are the rebuild's own, not claimed as Epione's.
+- No screenshot of the live redesign was obtainable in this VM.
+
+## 5. Mapping to Signature Smile Dental (invented brand facts — flagged)
+
+- Brand: **Signature Smile Dental** — doctor-led dental clinic, Hyderabad, India. (Invented.)
+- Doctor: **Dr. Ananya Rao, MDS** — fictional founder / lead dentist. (Invented; no real person.)
+- No real address, phone, prices, or staff names anywhere. Consultation booking is a front-end-only form
+  (no backend, no data sent); the "Book" CTA scrolls to it.
+- The 8 formulas → **The 8 steps of the Signature Smile Series** (same numbering, same morning/evening split):
+  1. Cleanse — Exam & polish · 2. Refine — Gum-line detailing · 3. Correct — Cavity & sensitivity care ·
+  4. Hydrate — Enamel remineralisation · 5. Restore — Root & enamel repair · 6. Renew — Whitening ·
+  7. Perfect — Veneers & shaping · 8. Shield — Fluoride shield & night guard.
+  Morning routine (6 steps, "start the day"): 1 → 2 → 3 → 4 → 6 → 8.
+  Evening routine (5 steps, "end the day"): 1 → 2 → 5 → 6 → 7.
+- "What's inside comes first" → "What's underneath comes first": Enamel (fluoride, hydroxyapatite),
+  Gums (chlorhexidine-free care, vitamin C), Alignment (clear aligners, gentle pressure).
+- "Vegan. Cruelty-free." → "Gentle. Honest. — All eight steps." (painless-first, transparent, no hidden steps).
+- Quote: invented patient, first name only — "It really turned my *smile around.*" (illustrative).
+- "Shop the Signature Series" → "Book the Signature Series" (step cards, no prices).
+- "Every ingredient, in the order on the bottle" → "Every step, in the order we do it" — tap a step to see
+  what it is and why it is there; "Bars show sequence, not minutes."
+- "One pump, twice a day" → "One visit, twice a year." (photo story from the clinic).
+- "The textures" → "The finishes": a matte ceramic, a gloss enamel, a sheer tint, an overnight guard.
+- Gift box CTA → "All eight steps. One plan." (no price; consultation booking).
+- FAQ "Before you order" → "Before you book" (same 4-question shape, dental answers).
+- Imagery: 4 photorealistic images generated for this build and stored in `assets/` — hero smile,
+  doctor portrait (fictional person), clinic interior, treatment detail. No reference-site photos used.
+
+## 6. Rebuild stack (own code)
+
+- Static single page: `index.html` (entry). CSS + JS inline; vendor libs local in `vendor/`:
+  Lenis 1.1.14 (`lenis.min.js`), GSAP 3.12.5 (`gsap.min.js` + `ScrollTrigger.min.js`) — downloaded via
+  curl from jsdelivr, `node --check` passed. No CDN dependency for the page to load.
+- Fonts vendored locally: Fraunces (variable 300–600, normal + italic, latin) for display,
+  Inter (400/500/600, latin) for UI/body — woff2 in `assets/fonts/`, `@font-face` in `vendor/fonts.css`.
+- Motion: Lenis smooth scroll + GSAP ScrollTrigger — hero line reveals, pinned horizontal 8-step runway
+  (desktop), image parallax, section reveals, marquee. `prefers-reduced-motion` disables animation and
+  leaves all content visible. Loader exits on a fixed 2.8 s CSS fallback even if all scripts fail; content
+  is visible without JS (reveal states are applied by JS only, never in base CSS).
+- Images: `assets/hero-smile.jpg` (1280×1920), `assets/doctor-portrait.jpg` (1280×1920),
+  `assets/clinic-interior.jpg` (1920×1280), `assets/treatment-detail.jpg` (1920×1280) — all valid JPEGs.
+
+## 7. Routes
+
+Single-page site. In-page anchors only: `#series` (the 8 steps), `#routines`, `#steps` (explorer),
+`#clinic` (photo story), `#doctor`, `#faq`, `#book` (consultation form). No other pages.
