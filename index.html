@@ -915,8 +915,18 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
       if (heroPlayed) return; heroPlayed = true;
       gsap.from(".hero h1 .line-inner", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.1 });
       gsap.from(".hero-sub, .hero-ctas, .hero-fig, .hero-meta div", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.4, clearProps: "all" });
-      /* Slow Ken Burns settle on the hero photo, then scroll parallax. */
-      gsap.fromTo(".hero-fig img", { scale: 1.1 }, { scale: 1, duration: 1.8, ease: "power2.out", delay: 0.1 });
+      /* Slow Ken Burns settle on the hero photo, then scroll parallax.
+         FIX (2026-12-01 R2): the settle ENDED and the first viewport froze — probe
+         showed the 1440x900 and 390x844 viewports pixel-identical at 3s vs 7s at
+         scroll 0 (meanAbsDiff 0.0, 0 pixels changed). The marquee runs but sits
+         below the fold (top 1127px desktop / 1474px phone), so at rest the user
+         saw a static page. Keep a slow infinite breathe on the hero photo so the
+         hero visibly moves at rest. Scale only — the scroll scrub below owns
+         yPercent, so the two tweens never fight. */
+      gsap.fromTo(".hero-fig img", { scale: 1.12 }, { scale: 1, duration: 1.8, ease: "power2.out", delay: 0.1,
+        onComplete: function(){
+          gsap.to(".hero-fig img", { scale: 1.07, duration: 7, ease: "sine.inOut", yoyo: true, repeat: -1 });
+        } });
       gsap.to(".hero-fig img", { yPercent: 8, ease: "none",
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     }

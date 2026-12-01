@@ -197,3 +197,40 @@ returns 200 via curl, but the fix was verified against the local served copy, no
   that run; after swiping to the end all 8 thumbs load. NOT pushed — no repo created, no
   push; live site still serves the old build until Dinesh orders a deploy. No brand, price,
   doctor-name, address, or phone changes.
+
+## 9. Fix log — 2026-12-01, round 2 (visibility gate)
+
+Live-browser check 2026-12-01: round-1 fixes NOT visible live. Re-probe with a VISIBILITY
+gate (local serve, Playwright Chromium 1148; `currentTime` advancing alone does NOT count
+as proof — screenshots 4 s apart must differ, computed opacity must be 1, heading readable
+at scroll 0). Live HTML (curl) was byte-identical to local `index.html` before the fix.
+
+- NOT a defect — video: `#clinicFilm` computed opacity 1, visibility visible, nothing
+  covering its centre (elementFromPoint returns the VIDEO itself), plays when in view
+  (currentTime 0.62 → 7.5 desktop, 0.79 → 5.49 phone over 4 s), film-region pixel diff
+  70.6% desktop / 15.0% phone. Poster is replaced by the playing frame; no covering
+  img/poster/overlay. Untouched.
+- NOT a defect — hero readability: at scroll 0 after 3 s, h1 opacity 1, both `.line-inner`
+  transforms identity, sub/fig opacity 1, loader `display:none`, on desktop AND phone,
+  and still opacity 1 after scrolling away and back to top (no re-blur). Untouched.
+- NOT a defect — Lenis glide: single wheel input, scrollY keeps moving after input ends
+  (desktop 60 ms samples: 296 → 510 → 599 → 600; phone 150 ms samples: 311 → 525 → 585 →
+  595 → 599 → 600). `window.__lenis` present. Untouched.
+- DEFECT (the round-2 find) — zero at-rest motion in the first viewport: screenshots at
+  3 s vs 7 s at scroll 0, no scrolling, were PIXEL-IDENTICAL on both viewports
+  (meanAbsDiff 0.0, 0 pixels changed of 144,000 desktop / 36,660 phone). The hero Ken
+  Burns was a one-shot settle (scale 1.1 → 1, done ~2.9 s) and then stopped; the marquee
+  IS animating (translateX −228 → −583 desktop in 4 s) but sits below the fold
+  (top 1127 px desktop / 1474 px phone), so at rest the user sees a static page.
+  Fix (`index.html`, `playHero`): when the settle `fromTo` completes, start an infinite
+  slow breathe on the hero photo — `gsap.to(".hero-fig img", {scale: 1.07, duration: 7,
+  ease: "sine.inOut", yoyo: true, repeat: -1})`. Scale only; the scroll scrub owns
+  yPercent on the same element, so the two tweens never fight. Skipped under
+  `prefers-reduced-motion` (whole motion block is guarded).
+- Re-probe after fix (same script, same gate): rest pixel diff 3 s vs 7 s — desktop
+  meanAbsDiff 4.59, 3.85% pixels changed (5,543 sampled); phone meanAbsDiff 11.51,
+  6.88% changed (2,522 sampled). Hero-img scale sampled live: 1.0096 → 1.0414 → 1.0659
+  at ~3.5 / 5.5 / 7.5 s; h1 opacity 1 throughout. Film unchanged (70.8% desktop /
+  16.5% phone). Zero console/page errors both viewports. NOT pushed — files edited in
+  place only; live verification still pending (VM Chromium cannot egress, so the live
+  URL was not re-probed in a browser — do NOT claim a live pass).
