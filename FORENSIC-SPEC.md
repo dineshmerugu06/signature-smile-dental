@@ -147,3 +147,53 @@ Images seen on the live page: product bottle shot
 
 Single-page site. In-page anchors only: `#series` (the 8 steps), `#routines`, `#steps` (explorer),
 `#clinic` (photo story), `#doctor`, `#faq`, `#book` (consultation form). No other pages.
+
+## 8. Fix log — 2026-12-01 (motion/static verdict)
+
+Dinesh's verdict on the live site: static — no images/video/content, no animation, scrolling,
+motion, Lenis, GSAP, smooth transitions. Diagnosis (headless Chromium, local serve; the
+`/opt/meta-chromium` binary would not start in this VM — "Hatch WebGL domain policy is required
+for browser startup" — so probes used the Playwright Chromium 1148 build; the live URL itself
+returns 200 via curl, but the fix was verified against the local served copy, not the live URL):
+
+- Libraries were NOT the problem: Lenis 1.1.14 + GSAP 3.12.5 + ScrollTrigger load (200), init
+  cleanly (36 ScrollTriggers, pin spacer present, wheel smoothing active, marquee running,
+  zero console errors). The failure was UX-visible, not a load failure.
+- Root cause 1 — hero entrance played behind the loader: hero `gsap.from` ran at parse
+  (delay 0.15 s, done ~1.5 s) while the loader stayed opaque until the 1.6 s JS kill, so the
+  first viewport arrived already static. Fix: loader now fades (`.leaving`, 0.6 s) at 1.0 s
+  and the hero intro (`playHero`) runs only via `onLoaderDone` — verified: hero line at
+  translateY 19 px / sub opacity 0.17 while the loader fades, completing after it leaves.
+- Root cause 2 — phone runway was unreachable: `overflow-x:auto` sat on `.runway-track`
+  itself, but the track is `width:max-content`, so its scrollWidth == clientWidth and
+  scrollLeft stayed 0 (verified: 2552 == 2552); the parent `.runway-pin` clipped the rest,
+  so steps 2–8 were cut off on a 390 px phone. Fix: the pin is now the horizontal scroller
+  on ≤900 px (track `overflow:visible`), with scroll-snap, a "Swipe →" label, and the head /
+  progress / counter `position:sticky; left:0` so they don't scroll away with the cards.
+  Verified by real CDP touch drag: pin scrollLeft 0 → 336, programmatic 20 → 652, max 2162.
+- Root cause 3 — phone scroll was native: Lenis was built with `smoothWheel` only, no
+  `smoothTouch`. Fix: `smoothTouch:true, touchMultiplier:1.15`. Verified: touch drag moves
+  scrollY 800 → 985 during the drag and eases to 1025 after release.
+- Root cause 4 — thin media: 4 images, no video, text-only step cards. Fix: 8 verified
+  Unsplash photos added (all visually checked: dental scans, consult/X-ray, teal + orange
+  clinic chairs, 3 smile portraits, 1 portrait; 2 candidates rejected — cameras, Spanish
+  hospital signage), 1 photo per step card, story grid 2 → 4 figures; plus a real looping
+  film `assets/clinic-film.mp4` (H.264, 854×480, 8.52 s, Ken Burns pan + crossfades, built
+  with ffmpeg from local images) with a `clinic-film.webm` (VP8) first source — the MP4
+  alone reports MEDIA_ERR_SRC_NOT_SUPPORTED in open-source Chromium (no H.264 codec); the
+  WebM plays there (verified: readyState 4, currentTime advancing 2.12 → 3.01 → 4.33),
+  and the MP4 remains for real Chrome/Safari. Film plays only when ≥25% visible
+  (IntersectionObserver), paused under `prefers-reduced-motion`.
+- Also added: page scroll-progress bar (teal, top, scaleX by ScrollTrigger, native fallback),
+  runway live counter (01/08 → 08/08) + progress bar driven by the pin scrub, hero Ken Burns
+  settle + scroll parallax, story/doctor image scale+parallax scrub, hover lifts on pillars /
+  cards / finishes, `ScrollTrigger.refresh()` on load + lazy-image load, inline SVG favicon
+  (kills the favicon 404).
+- Final probe (local serve, Playwright Chromium): desktop 1440 — 44 ScrollTriggers, pin
+  scrub track −2260 px, counter 08/08, progress scaleX(1), 14/14 images loaded, 36/36 reveals,
+  tabs/explorer/FAQ/booking all work, zero console/network errors. Phone 390 — runway
+  swipeable, touch scroll eases, no sideways page scroll, 36/36 reveals, zero errors.
+  The 3 thumbs unread in one phone run (cards 06–08) were lazy images never swiped to in
+  that run; after swiping to the end all 8 thumbs load. NOT pushed — no repo created, no
+  push; live site still serves the old build until Dinesh orders a deploy. No brand, price,
+  doctor-name, address, or phone changes.

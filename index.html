@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signature Smile Dental — The Signature Smile Series · Hyderabad</title>
 <meta name="description" content="Signature Smile Dental, Hyderabad. Doctor-led dentistry in eight numbered steps — one plan, morning and evening, from cleanse to shield. Book a consultation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5a54'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f6f1e8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/fonts.css">
 <style>
 :root{
@@ -36,7 +37,9 @@ section{padding:clamp(72px,10vw,140px) 0}
 /* ---------- loader (CSS failsafe: gone by 2.8s even with no JS) ---------- */
 #loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:18px;
-  animation:loaderOut .7s ease 2.8s forwards}
+  transition:opacity .6s ease,visibility .6s ease;
+  animation:loaderOut .7s ease 2.2s forwards}
+#loader.leaving{opacity:0;visibility:hidden}
 #loader .l-mark{font-family:var(--serif);font-size:clamp(28px,4vw,44px)}
 #loader .l-mark em{font-style:italic;font-weight:300;color:var(--teal)}
 #loader .l-bar{width:min(220px,60vw);height:1px;background:var(--line);overflow:hidden}
@@ -45,6 +48,10 @@ section{padding:clamp(72px,10vw,140px) 0}
 @keyframes lbar{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
 @keyframes loaderOut{to{opacity:0;visibility:hidden}}
 #loader.done{display:none}
+
+/* ---------- scroll progress (visible on every scroll, desktop + phone) ---------- */
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:150;background:transparent;pointer-events:none}
+#progress i{display:block;height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left}
 
 /* ---------- announcement + header ---------- */
 .announce{background:var(--teal);color:#f3efe4;text-align:center;font-size:12px;letter-spacing:.14em;
@@ -85,7 +92,7 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(246,241,232,.88);
 .hero h1 .line-inner{display:block}
 .hero-sub{color:var(--ink2);font-size:clamp(16px,1.4vw,19px);max-width:520px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-fig{position:relative}
+.hero-fig{position:relative;overflow:hidden;border-radius:4px}
 .hero-fig img{width:100%;height:clamp(420px,58vw,640px);object-fit:cover;border-radius:4px}
 .hero-fig figcaption{position:absolute;left:16px;bottom:16px;background:rgba(246,241,232,.92);
   padding:10px 16px;font-size:12px;letter-spacing:.08em;border-radius:999px}
@@ -105,7 +112,8 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(246,241,232,.88);
 
 /* ---------- pillars ---------- */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.pillar{background:var(--card);padding:clamp(28px,3.4vw,48px)}
+.pillar{background:var(--card);padding:clamp(28px,3.4vw,48px);transition:transform .3s,box-shadow .3s}
+.pillar:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(33,29,24,.10)}
 .pillar .n{font-family:var(--serif);font-style:italic;color:var(--teal);font-size:15px}
 .pillar h3{font-size:clamp(26px,2.4vw,34px);margin:14px 0 10px}
 .pillar p{color:var(--ink2);font-size:15px}
@@ -141,10 +149,17 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(246,241,232,.88);
 .runway-head{padding:0 var(--pad);margin-bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:20px}
 .runway-head h2{font-size:clamp(34px,4vw,56px)}
 .runway-head p{color:var(--ink2);font-size:14px;max-width:300px;text-align:right}
+.runway-count{font-family:var(--serif);font-size:22px;color:var(--teal);white-space:nowrap}
+.runway-count small{font-size:13px;color:var(--ink2);font-family:var(--sans)}
+.runway-progress{height:2px;background:var(--line);margin:0 var(--pad) 22px;overflow:hidden}
+.runway-progress i{display:block;height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left}
+.swipe-hint{display:none}
 .runway-track{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);will-change:transform;width:max-content}
 .step-card{width:clamp(300px,30vw,420px);flex-shrink:0;background:var(--card);border:1px solid var(--line);
   border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:420px;
-  transition:opacity .3s,border-color .3s}
+  transition:opacity .3s,border-color .3s,transform .3s,box-shadow .3s}
+.step-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(33,29,24,.12)}
+.step-card img.thumb{width:100%;height:150px;object-fit:cover;border-radius:4px}
 .step-card.dim{opacity:.35}
 .step-card .num{font-family:var(--serif);font-size:88px;line-height:.9;color:var(--teal);font-weight:300}
 .step-card h3{font-size:30px}
@@ -153,10 +168,19 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(246,241,232,.88);
 .step-card .when i{color:var(--teal);font-style:normal}
 .step-card .tagline{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink2)}
 @media(max-width:900px){
-  .runway-pin{height:auto;padding:72px 0}
-  .runway-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  /* FIX: the scroll container must be the PIN (parent), not the track.
+     The track is width:max-content, so its own scrollWidth == clientWidth
+     and it could never scroll — steps 2–8 were cut off and unreachable. */
+  .runway-pin{height:auto;padding:72px 0;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+  /* The head / progress / counter must NOT scroll away with the track:
+     they stick to the left edge of the visible strip while cards swipe under. */
+  .runway-head,.runway-progress,.runway-count-row{position:sticky;left:0}
+  .runway-track{overflow:visible;padding-bottom:12px}
   .step-card{scroll-snap-align:start;min-height:380px}
-  .runway-head p{display:none}
+  .runway-head p{display:block}
+  .swipe-hint{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 }
 
 /* ---------- explorer ---------- */
@@ -189,11 +213,21 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(246,241,232,.88);
 .story-grid figure:first-child{margin-top:clamp(0px,4vw,64px)}
 .story-grid figcaption{padding:14px 2px 0;font-size:13px;color:var(--ink2)}
 .story-grid figcaption b{color:var(--ink)}
+.story-grid figure{transition:transform .3s}
+.story-grid figure:hover{transform:translateY(-4px)}
+
+/* ---------- clinic film (real looping video, not a still) ---------- */
+.film{margin-top:clamp(16px,2.4vw,32px);border-radius:4px;overflow:hidden;position:relative}
+.film video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--teal-deep)}
+.film figcaption{position:absolute;left:16px;bottom:16px;background:rgba(246,241,232,.92);
+  padding:10px 16px;font-size:12px;letter-spacing:.08em;border-radius:999px}
 @media(max-width:900px){.story-grid{grid-template-columns:1fr}.story-grid figure:first-child{margin-top:0}}
 
 /* ---------- finishes ---------- */
 .finishes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.finish{background:var(--card);padding:28px;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.finish{background:var(--card);padding:28px;min-height:220px;display:flex;flex-direction:column;gap:12px;
+  transition:transform .3s,box-shadow .3s}
+.finish:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(33,29,24,.10)}
 .finish .sw{width:52px;height:52px;border-radius:50%;border:1px solid var(--line)}
 .finish h3{font-size:24px}
 .finish p{color:var(--ink2);font-size:14px}
@@ -202,7 +236,8 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(246,241,232,.88);
 
 /* ---------- doctor ---------- */
 .doctor-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:start}
-.doctor-grid img{width:100%;height:clamp(440px,56vw,620px);object-fit:cover;border-radius:4px}
+.doctor-grid figure{overflow:hidden;border-radius:4px}
+.doctor-grid img{width:100%;height:clamp(440px,56vw,620px);object-fit:cover;border-radius:4px;transform:scale(1.12)}
 .doctor-grid h2{font-size:clamp(38px,4.6vw,64px);margin:18px 0 20px}
 .doctor-grid p{color:var(--ink2);margin-bottom:16px;max-width:600px}
 .doctor-grid .creds{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;display:grid;
@@ -275,6 +310,8 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
   <div class="l-bar"><i></i></div>
   <div class="l-sub">Hyderabad · The Signature Series</div>
 </div>
+
+<div id="progress" aria-hidden="true"><i></i></div>
 
 <div class="announce">Gentle, honest dentistry &nbsp;·&nbsp; <b>Complimentary smile assessment</b> with your first visit</div>
 
@@ -410,52 +447,62 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
     <div class="runway-pin" id="runwayPin">
       <div class="runway-head">
         <h2>One job. One place <span class="it">in the order.</span></h2>
-        <p>Scroll — the series runs left to right, step by step.</p>
+        <p>Scroll — the series runs left to right, step by step.<br><span class="swipe-hint">Swipe →</span></p>
       </div>
+      <div class="runway-progress" aria-hidden="true"><i id="runwayBar"></i></div>
+      <div style="padding:0 var(--pad);margin:-8px 0 18px;text-align:right" class="runway-count-row"><span class="runway-count" id="runwayCount">01 <small>/ 08</small></span></div>
       <div class="runway-track" id="runwayTrack">
         <article class="step-card" data-day="1" data-night="1">
+          <img class="thumb" src="assets/step-scan.jpg" alt="3D scans of a patient's teeth on a screen during an exam" width="1200" height="800" loading="lazy">
           <span class="num">01</span><h3>Cleanse</h3>
           <p>Exam &amp; polish. The start of every routine — a gentle, thorough clean that shows us exactly where your smile stands.</p>
           <p class="when">Step 1 · <i>Day &amp; night</i></p>
           <p class="tagline">Every routine begins here.</p>
         </article>
         <article class="step-card" data-day="1" data-night="1">
+          <img class="thumb" src="assets/step-chair.jpg" alt="A bright dental treatment room with a modern chair" width="1200" height="800" loading="lazy">
           <span class="num">02</span><h3>Refine</h3>
           <p>Gum-line detailing. Careful cleaning where tooth meets gum — the step that keeps gums calm and breath fresh.</p>
           <p class="when">Step 2 · <i>Day &amp; night</i></p>
           <p class="tagline">Small detail, big difference.</p>
         </article>
         <article class="step-card" data-day="1" data-night="0">
+          <img class="thumb" src="assets/step-consult.jpg" alt="A dentist showing a patient their dental X-ray" width="1200" height="800" loading="lazy">
           <span class="num">03</span><h3>Correct</h3>
           <p>Cavity &amp; sensitivity care. Early fixes, done gently — small spots treated before they become big work.</p>
           <p class="when">Step 3 · <i>Day</i></p>
           <p class="tagline">Fix early, fix small.</p>
         </article>
         <article class="step-card" data-day="1" data-night="0">
+          <img class="thumb" src="assets/smile-woman-2.jpg" alt="A patient with a healthy, natural smile" width="1200" height="800" loading="lazy">
           <span class="num">04</span><h3>Hydrate</h3>
           <p>Enamel remineralisation. Minerals back into the enamel surface, so teeth stay strong between visits.</p>
           <p class="when">Step 4 · <i>Day</i></p>
           <p class="tagline">Feed the enamel.</p>
         </article>
         <article class="step-card" data-day="0" data-night="1">
+          <img class="thumb" src="assets/clinic-chair.jpg" alt="A calm treatment room with a teal dental chair" width="1200" height="800" loading="lazy">
           <span class="num">05</span><h3>Restore</h3>
           <p>Root &amp; enamel repair. Overnight-strength care for worn or weakened teeth — rebuilding while you rest.</p>
           <p class="when">Step 5 · <i>Night</i></p>
           <p class="tagline">Repair while you sleep.</p>
         </article>
         <article class="step-card" data-day="1" data-night="1">
+          <img class="thumb" src="assets/smile-woman.jpg" alt="A bright, natural smile after whitening" width="1200" height="800" loading="lazy">
           <span class="num">06</span><h3>Renew</h3>
           <p>Whitening. Gentle, enamel-safe brightening planned around your sensitivity — never a one-shade-fits-all tray.</p>
           <p class="when">Step 6 · <i>Day &amp; night</i></p>
           <p class="tagline">The step patients mention most.</p>
         </article>
         <article class="step-card" data-day="0" data-night="1">
+          <img class="thumb" src="assets/smile-man.jpg" alt="A patient smiling after the finishing step" width="1200" height="800" loading="lazy">
           <span class="num">07</span><h3>Perfect</h3>
           <p>Veneers &amp; shaping. The final, finishing step — subtle shaping and veneers that still look like your teeth.</p>
           <p class="when">Step 7 · <i>Night</i></p>
           <p class="tagline">The last step, never the first.</p>
         </article>
         <article class="step-card" data-day="1" data-night="0">
+          <img class="thumb" src="assets/portrait-man.jpg" alt="A patient with a confident, protected smile" width="1200" height="800" loading="lazy">
           <span class="num">08</span><h3>Shield</h3>
           <p>Fluoride shield &amp; night guard. A protective layer for the day ahead — and a guard that protects your work at night.</p>
           <p class="when">Step 8 · <i>Day</i></p>
@@ -495,7 +542,22 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
           <img class="parallax" src="assets/treatment-detail.jpg" alt="A dentist holding a clear aligner beside a patient's bright smile during a consultation" width="1920" height="1280" loading="lazy">
           <figcaption><b>In consultation</b> — aligners, explained before anything is fitted.</figcaption>
         </figure>
+        <figure data-reveal>
+          <img class="parallax" src="assets/clinic-chair.jpg" alt="A calm treatment room with a teal dental chair" width="1200" height="800" loading="lazy">
+          <figcaption><b>The quiet room</b> — one chair, daylight, no rush.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img class="parallax" src="assets/smile-woman-2.jpg" alt="A patient with a healthy, natural smile" width="1200" height="800" loading="lazy">
+          <figcaption><b>The result</b> — a smile that still looks like yours.</figcaption>
+        </figure>
       </div>
+      <figure class="film" data-reveal>
+        <video id="clinicFilm" poster="assets/clinic-chair.jpg" muted loop playsinline preload="metadata" autoplay>
+          <source src="assets/clinic-film.webm" type="video/webm">
+          <source src="assets/clinic-film.mp4" type="video/mp4">
+        </video>
+        <figcaption>The clinic, in motion — the room, the chair, the plan.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -521,7 +583,7 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
     <div class="wrap">
       <div class="doctor-grid">
         <figure data-reveal>
-          <img src="assets/doctor-portrait.jpg" alt="Lead dentist at Signature Smile Dental, in the clinic" width="1280" height="1920" loading="lazy">
+          <img class="parallax" src="assets/doctor-portrait.jpg" alt="Lead dentist at Signature Smile Dental, in the clinic" width="1280" height="1920" loading="lazy">
         </figure>
         <div>
           <p class="eyebrow" data-reveal>The doctor</p>
@@ -667,11 +729,21 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Loader: JS removes it fast; CSS animation removes it at 2.8s even if JS dies. */
-  var loader = document.getElementById("loader");
-  function killLoader(){ if (loader) loader.classList.add("done"); }
-  setTimeout(killLoader, 1600);
-  window.addEventListener("load", function(){ setTimeout(killLoader, 400); });
+  /* Loader: fades out fast; CSS animation removes it at 2.2s even if JS dies.
+     FIX (2026-12-01): the hero entrance used to play UNDER this opaque loader,
+     so the first viewport arrived already static. Hero motion now waits for
+     the loader to leave — see onLoaderDone / playHero in the motion block. */
+  var loader = document.getElementById("loader"), loaderGone = false, loaderDoneFns = [];
+  function onLoaderDone(fn){ if (loaderGone) fn(); else loaderDoneFns.push(fn); }
+  function killLoader(){
+    if (!loader || loaderGone) return;
+    loaderGone = true;
+    loader.classList.add("leaving");
+    setTimeout(function(){ loader.classList.add("done"); }, 650);
+    loaderDoneFns.forEach(function(fn){ fn(); });
+  }
+  setTimeout(killLoader, 1000);
+  window.addEventListener("load", function(){ setTimeout(killLoader, 300); });
 
   /* Mobile menu */
   var menuBtn = document.getElementById("menuBtn"),
@@ -806,8 +878,21 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
   var hasGsap = typeof window.gsap !== "undefined";
   if (hasGsap && typeof window.ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
+  /* Scroll progress bar: moves on every scroll, desktop + phone, even without GSAP. */
+  var progBar = document.querySelector("#progress i");
+  function setProg(p){ if (progBar) progBar.style.transform = "scaleX(" + Math.max(0, Math.min(1, p)) + ")"; }
+  if (!hasGsap) {
+    window.addEventListener("scroll", function(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      setProg(max > 0 ? window.scrollY / max : 0);
+    }, { passive: true });
+  }
+
   if (!reduceMotion && hasGsap && typeof window.Lenis !== "undefined") {
-    var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    /* FIX (2026-12-01): smoothTouch was off, so phone scrolling was native and
+       the page felt static where Dinesh checks it. Touch is smoothed now too. */
+    var lenis = new Lenis({ duration: 1.15, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.1, touchMultiplier: 1.15 });
+    window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -823,28 +908,71 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 32px
   }
 
   if (!reduceMotion && hasGsap) {
-    /* Hero lines rise, masked. */
-    gsap.from(".hero h1 .line-inner", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.15 });
-    gsap.from(".hero-sub, .hero-ctas, .hero-fig, .hero-meta div", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.45, clearProps: "all" });
+    /* Hero lines rise, masked — but ONLY once the loader has left, so the
+       entrance is actually seen instead of playing behind the loader. */
+    var heroPlayed = false;
+    function playHero(){
+      if (heroPlayed) return; heroPlayed = true;
+      gsap.from(".hero h1 .line-inner", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.1 });
+      gsap.from(".hero-sub, .hero-ctas, .hero-fig, .hero-meta div", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.4, clearProps: "all" });
+      /* Slow Ken Burns settle on the hero photo, then scroll parallax. */
+      gsap.fromTo(".hero-fig img", { scale: 1.1 }, { scale: 1, duration: 1.8, ease: "power2.out", delay: 0.1 });
+      gsap.to(".hero-fig img", { yPercent: 8, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
+    onLoaderDone(playHero);
+    /* Page-level scroll progress. */
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: function(self){ setProg(self.progress); } });
     /* Section reveals. */
     gsap.utils.toArray("[data-reveal]").forEach(function(el){
       gsap.from(el, { y: 42, opacity: 0, duration: 0.9, ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 86%" } });
     });
-    /* Image parallax (scale set in CSS so the shift never shows edges). */
+    /* Image parallax + slow scale settle (scale set in CSS so the shift never shows edges). */
     gsap.utils.toArray(".parallax").forEach(function(img){
-      gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none",
+      gsap.fromTo(img, { yPercent: -6, scale: 1.18 }, { yPercent: 6, scale: 1.05, ease: "none",
         scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } });
     });
-    /* Pinned horizontal runway, desktop only. */
+    /* Pinned horizontal runway, desktop only — with a live step counter + progress. */
     var mm = gsap.matchMedia();
     mm.add("(min-width: 901px)", function(){
       var track = document.getElementById("runwayTrack");
+      var bar = document.getElementById("runwayBar"), count = document.getElementById("runwayCount");
       var dist = function(){ return Math.max(0, track.scrollWidth - window.innerWidth); };
       gsap.to(track, { x: function(){ return -dist(); }, ease: "none",
         scrollTrigger: { trigger: "#runwayPin", start: "top top", end: function(){ return "+=" + (dist() + 400); },
-          pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+          pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: function(self){
+            if (bar) bar.style.transform = "scaleX(" + self.progress + ")";
+            if (count) count.innerHTML = "0" + (Math.round(self.progress * 7) + 1) + " <small>/ 08</small>";
+          } } });
     });
+    /* Lazy images change layout heights as they load — re-measure triggers. */
+    var refreshST = function(){ ScrollTrigger.refresh(); };
+    window.addEventListener("load", refreshST);
+    document.querySelectorAll("img[loading='lazy']").forEach(function(im){
+      im.addEventListener("load", refreshST);
+    });
+  }
+
+  /* Phone runway: say "Swipe", not "Scroll". */
+  if (window.innerWidth <= 900) {
+    var rhp = document.querySelector(".runway-head p");
+    if (rhp && rhp.firstChild) rhp.firstChild.textContent = "Swipe — the series runs left to right, step by step.";
+  }
+
+  /* Clinic film: play when visible, pause off-screen; never autoplay under reduced motion. */
+  var film = document.getElementById("clinicFilm");
+  if (film) {
+    if (reduceMotion) { film.removeAttribute("autoplay"); film.pause(); }
+    else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) film.play().catch(function(){});
+          else film.pause();
+        });
+      }, { threshold: 0.25 }).observe(film);
+    }
   }
 })();
 </script>
